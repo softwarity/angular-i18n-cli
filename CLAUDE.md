@@ -40,8 +40,7 @@ Each command reads/writes the host project's `angular.json` and `package.json` f
 ## CI/CD (GitHub Actions)
 
 - **main.yml** — Builds on every push
-- **release.yml** — Manual dispatch: `npm version patch` + push tag
-- **tag.yml** — On tag push: build + `npm publish`
+- On `main`, **main.yml** ends with the job **Release (approve to publish)**: approving it bumps, tags and publishes to npm without a token (comment: empty = patch, `minor`, `major`). Notes go under `## NEXT RELEASE` in `RELEASE_NOTES.md`.
 - **deploy-demo.yml** — Deploys `demo/` to GitHub Pages on push to main
 
 ## Conventions
